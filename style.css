@@ -1,0 +1,294 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+}
+
+/* Animated Background */
+
+.background span{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.25;
+    animation:float 10s infinite ease-in-out;
+}
+
+.background span:nth-child(1){
+    width:150px;
+    height:150px;
+    background:#00ffff;
+    left:10%;
+    top:10%;
+}
+
+.background span:nth-child(2){
+    width:220px;
+    height:220px;
+    background:#ff00ff;
+    right:10%;
+    top:15%;
+}
+
+.background span:nth-child(3){
+    width:170px;
+    height:170px;
+    background:#00ff88;
+    left:20%;
+    bottom:10%;
+}
+
+.background span:nth-child(4){
+    width:120px;
+    height:120px;
+    background:#ff8800;
+    right:20%;
+    bottom:15%;
+}
+
+.background span:nth-child(5){
+    width:100px;
+    height:100px;
+    background:#00aaff;
+    left:50%;
+    top:5%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-35px);
+    }
+}
+
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.game-card{
+    width:100%;
+    max-width:850px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 0 35px rgba(0,255,255,0.25);
+}
+
+h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+.mode-section h2{
+    color:white;
+    margin-bottom:15px;
+}
+
+.mode-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.mode-buttons button{
+    background:#06b6d4;
+}
+
+.status-box{
+    color:white;
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+#currentPlayer{
+    color:#00ffff;
+    font-weight:bold;
+}
+
+.scoreboard{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.score-card{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:15px;
+    min-width:150px;
+    color:white;
+}
+
+.score-card span{
+    display:block;
+    margin-top:10px;
+    font-size:1.8rem;
+    color:#00ffff;
+}
+
+.board-container{
+    position:relative;
+    width:330px;
+    margin:20px auto;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.cell{
+    width:100px;
+    height:100px;
+    background:rgba(255,255,255,0.08);
+    border:2px solid rgba(255,255,255,0.2);
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3rem;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cell:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00ffff;
+}
+
+.winning-line-svg{
+    position:absolute;
+    top:0;
+    left:0;
+    width:330px;
+    height:330px;
+    pointer-events:none;
+}
+
+#winningLine{
+    stroke:#00ff88;
+    stroke-width:8;
+    stroke-linecap:round;
+    filter:drop-shadow(0 0 10px #00ff88);
+}
+
+.result-box{
+    margin-top:20px;
+}
+
+#resultText{
+    color:#00ff88;
+}
+
+.control-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.05);
+}
+
+#newGameBtn{
+    background:#22c55e;
+    color:white;
+}
+
+#resetScoreBtn{
+    background:#ef4444;
+    color:white;
+}
+
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+}
+
+.popup-content{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:300px;
+}
+
+.popup-content h2{
+    margin-bottom:20px;
+}
+
+#closePopup{
+    background:#3b82f6;
+    color:white;
+}
+
+@media(max-width:600px){
+
+    .board-container{
+        width:270px;
+    }
+
+    .winning-line-svg{
+        width:270px;
+        height:270px;
+    }
+
+    .cell{
+        width:80px;
+        height:80px;
+        font-size:2rem;
+    }
+
+    .score-card{
+        min-width:120px;
+    }
+
+}
